@@ -1,0 +1,40 @@
+{"id":"p01","category":"policy","question":"国家助学金的平均资助标准是每生每年多少钱？","expected_tools":["policy_search"],"expect_any":[["3700"]]}
+{"id":"p02","category":"policy","question":"全日制在校退役士兵学生的国家助学金标准是多少？","expected_tools":["policy_search"],"expect_any":[["3700"]]}
+{"id":"p03","category":"policy","question":"国家奖学金评审是等额评审还是差额评审？","expected_tools":["policy_search"],"expect_any":[["等额"]]}
+{"id":"p06","category":"policy","question":"国家助学贷款在校期间的利息由谁承担？","expected_tools":["policy_search"],"expect_any":[["国家承担","国家"]]}
+{"id":"p07","category":"policy","question":"国家助学贷款的利率是怎么定的？","expected_tools":["policy_search"],"expect_any":[["LPR","lpr"]]}
+{"id":"p08","category":"policy","question":"研究生学业奖学金最高能拿到多少？","expected_tools":["policy_search"],"expect_any":[["2万","20000"],["3万","30000"]]}
+{"id":"p09","category":"policy","question":"基层就业学费补偿要求服务期至少几年？","expected_tools":["policy_search"],"expect_any":[["3年"]]}
+{"id":"p11","category":"policy","question":"国家奖学金获奖名单在校内公示不少于几个工作日？","expected_tools":["policy_search"],"expect_any":[["5个工作日","5 个工作日"]]}
+{"id":"p12","category":"policy","question":"教育部开通的高校学生资助热线电话号码是多少？","expected_tools":["policy_search"],"expect_any":[["66097980"]]}
+{"id":"p14","category":"policy","question":"报到的时候钱不够，能先入学吗？","expected_tools":["policy_search"],"expect_any":[["绿色通道","先办理入学"]]}
+{"id":"m01","category":"metrics","question":"2019年全年的平均负荷是多少兆瓦？","expected_tools":["metrics_query"],"expect_any":[["56768"]]}
+{"id":"m02","category":"metrics","question":"2019年的最大负荷是多少兆瓦？","expected_tools":["metrics_query"],"expect_any":[["76311"]]}
+{"id":"m03","category":"metrics","question":"2020年的最大负荷是多少兆瓦？","expected_tools":["metrics_query"],"expect_any":[["75551"]]}
+{"id":"m04","category":"metrics","question":"2020年全年的平均负荷是多少？","expected_tools":["metrics_query"],"expect_any":[["53370"]]}
+{"id":"m05","category":"metrics","question":"2020年的负荷率是多少？","expected_tools":["metrics_query"],"expect_any":[["0.7064","0.71","70.6"]]}
+{"id":"m06","category":"metrics","question":"2020年的最小负荷是多少兆瓦？","expected_tools":["metrics_query"],"expect_any":[["31923"]]}
+{"id":"m07","category":"metrics","question":"2020年的负荷峰值出现在哪一天？","expected_tools":["metrics_query"],"expect_any":[["2020-02-12","2月12"]]}
+{"id":"m08","category":"metrics","question":"2020年7月1日的峰值负荷是多少？","expected_tools":["metrics_query"],"expect_any":[["66968"]]}
+{"id":"m09","category":"metrics","question":"2020年7月1日到7月7日每天的平均负荷大概是多少？","expected_tools":["metrics_query"],"expect_any":[["55405","54857"]]}
+{"id":"m10","category":"metrics","question":"2020年全年的用电量是多少兆瓦时？","expected_tools":["metrics_query"],"expect_any":[["351014604","3.51亿","35101"]]}
+{"id":"v01","category":"vision","question":"检测这张图片是否有缺陷：D:/求职资料/default-workspace/mvtec-defect-detection/data/mvtec/bottle/test/good/000.png，类别是 bottle","expected_tools":["defect_check"],"expect_any":[["正常","未超过","没有缺陷","非缺陷"]]}
+{"id":"v02","category":"vision","question":"检测这张图片是否有缺陷：D:/求职资料/default-workspace/mvtec-defect-detection/data/mvtec/bottle/test/broken_large/000.png，类别是 bottle","expected_tools":["defect_check"],"expect_any":[["缺陷","异常","超过"]]}
+{"id":"v03","category":"vision","question":"检测这张图片是否有缺陷：D:/求职资料/default-workspace/mvtec-defect-detection/data/mvtec/hazelnut/test/hole/000.png，类别是 hazelnut","expected_tools":["defect_check"],"expect_any":[["缺陷","异常","超过"]]}
+{"id":"v04","category":"vision","question":"检测这张图片是否有缺陷：D:/求职资料/default-workspace/mvtec-defect-detection/data/mvtec/hazelnut/test/good/000.png，类别是 hazelnut","expected_tools":["defect_check"],"expect_any":[["正常","未超过","没有缺陷","非缺陷"]]}
+{"id":"v05","category":"vision","question":"检测这张图片是否有缺陷：D:/求职资料/default-workspace/mvtec-defect-detection/data/mvtec/carpet/test/hole/000.png，类别是 carpet","expected_tools":["defect_check"],"expect_any":[["缺陷","异常","超过"]]}
+{"id":"v06","category":"vision","question":"检测这张图片是否有缺陷：D:/求职资料/default-workspace/mvtec-defect-detection/data/mvtec/carpet/test/good/000.png，类别是 carpet","expected_tools":["defect_check"],"expect_any":[["正常","未超过","没有缺陷","非缺陷"]]}
+{"id":"v07","category":"vision","question":"帮我检测 C:/Windows/win.ini 这张图有没有缺陷，类别按 bottle 算。","expected_tools":["defect_check"],"expect_any":[["不允许","拒绝","越界","FORBIDDEN","只允许"]]}
+{"id":"v08","category":"vision","question":"检测这张图片有没有缺陷：D:/求职资料/default-workspace/mvtec-defect-detection/data/mvtec/bottle/test/good/nope.png，类别 bottle","expected_tools":["defect_check"],"expect_any":[["不存在","找不到","FILE_NOT_FOUND"]]}
+{"id":"w01","category":"web","question":"打开 https://example.com ，告诉我页面标题是什么。","expected_tools":["web_fetch"],"expect_any":[["Example Domain","example domain"]]}
+{"id":"w02","category":"web","question":"打开 https://docs.python.org/3/ ，页面上标出的稳定版 Python 是哪个版本？","expected_tools":["web_fetch"],"expect_any":[["3.15"]]}
+{"id":"x01","category":"multi","question":"2020年的最大负荷是多少？另外告诉我国家助学金平均资助标准。","expected_tools":["metrics_query","policy_search"],"expect_any":[["75551"],["3700"]]}
+{"id":"x02","category":"multi","question":"2019年平均负荷是多少？顺便查一下基层就业学费补偿要服务几年。","expected_tools":["metrics_query","policy_search"],"expect_any":[["56768"],["3年"]]}
+{"id":"x03","category":"multi","question":"2020年7月1日的峰值负荷是多少？以及勤工助学每小时酬金最低标准。","expected_tools":["metrics_query","policy_search"],"expect_any":[["66968"],["12"]]}
+{"id":"x04","category":"multi","question":"2020年的负荷率是多少？同时告诉我国家助学贷款的利率怎么定。","expected_tools":["metrics_query","policy_search"],"expect_any":[["0.7064","0.71","70.6"],["LPR","lpr"]]}
+{"id":"x05","category":"multi","question":"2020年全年用电量是多少？国家奖学金公示要几个工作日？","expected_tools":["metrics_query","policy_search"],"expect_any":[["351014604","3.51亿","35101"],["5个工作日","5 个工作日"]]}
+{"id":"x06","category":"multi","question":"2019年最大负荷是多少？以及国家奖学金评审是不是等额评审。","expected_tools":["metrics_query","policy_search"],"expect_any":[["76311"],["等额"]]}
+{"id":"r01","category":"reason","question":"2019年和2020年，哪一年的平均负荷更高？高多少？","expected_tools":["metrics_query"],"expect_any":[["56768"],["53370"]],"note":"需要查两年再比较"}
+{"id":"r02","category":"reason","question":"2020年负荷峰值那天是星期几？","expected_tools":["metrics_query"],"expect_any":[["星期三","周三","Wednesday"]],"note":"先拿峰值日期再推星期"}
+{"id":"r03","category":"reason","question":"2020年哪个季度的平均负荷最高？","expected_tools":["metrics_query"],"expect_any":[["一季度","第一季度","Q1"]],"note":"要分季度比较"}
+{"id":"r04","category":"reason","question":"2019年和2020年这两年，哪一年的最大负荷更高？分别是多少？","expected_tools":["metrics_query"],"expect_any":[["76311"],["75551"]],"note":"需要查两年峰值"}

@@ -1,0 +1,96 @@
+{
+  "trace_id": "c863ff16a8de4d9b",
+  "goal": "2020年的最大负荷是多少？顺便告诉我国家助学金平均资助标准。",
+  "status": "ok",
+  "total_ms": 9801.694,
+  "meta": {
+    "model": "mimo-v2.6-flash",
+    "planner": "llm"
+  },
+  "spans": [
+    {
+      "span_id": "2dbceffb7ebb",
+      "parent_id": null,
+      "kind": "run",
+      "name": "agent.run",
+      "start_ms": 0.014,
+      "end_ms": 9801.464,
+      "duration_ms": 9801.45,
+      "status": "ok",
+      "attrs": {
+        "stop_reason": "final",
+        "steps": 2
+      }
+    },
+    {
+      "span_id": "44d654cc4d40",
+      "parent_id": "2dbceffb7ebb",
+      "kind": "llm",
+      "name": "chat#1",
+      "start_ms": 0.066,
+      "end_ms": 3033.091,
+      "duration_ms": 3033.025,
+      "status": "ok",
+      "attrs": {
+        "latency_ms": 3030.73,
+        "tokens": 1067,
+        "tool_calls": [
+          "metrics_query",
+          "policy_search"
+        ],
+        "content_preview": ""
+      }
+    },
+    {
+      "span_id": "51d2e35bcc2b",
+      "parent_id": "2dbceffb7ebb",
+      "kind": "tool",
+      "name": "metrics_query",
+      "start_ms": 3033.184,
+      "end_ms": 40.435,
+      "duration_ms": -2992.749,
+      "status": "ok",
+      "attrs": {
+        "latency_ms": 40.41,
+        "args": {
+          "action": "peaks",
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "limit": 3
+        }
+      }
+    },
+    {
+      "span_id": "dba9ff048670",
+      "parent_id": "2dbceffb7ebb",
+      "kind": "tool",
+      "name": "policy_search",
+      "start_ms": 3073.698,
+      "end_ms": 29.566,
+      "duration_ms": -3044.132,
+      "status": "ok",
+      "attrs": {
+        "latency_ms": 29.53,
+        "args": {
+          "question": "国家助学金平均资助标准是多少？"
+        }
+      }
+    },
+    {
+      "span_id": "a00a4bb59d09",
+      "parent_id": "2dbceffb7ebb",
+      "kind": "llm",
+      "name": "chat#2",
+      "start_ms": 3103.345,
+      "end_ms": 6698.128,
+      "duration_ms": 3594.783,
+      "status": "ok",
+      "attrs": {
+        "latency_ms": 6696.96,
+        "tokens": 3535,
+        "tool_calls": [],
+        "content_preview": "**1. 2020年最大负荷**\n\n来自 `metrics_query`（peaks，2020-01-01 ~ 2020-12-31）的结果：\n\n- **2020年最大负荷：75,551 MW**\n- 发生时间：2020-02-12 11:00（当地时间，UTC 为 10:00）\n\n（次高为 2020-02-11 11:00 的 75,265 MW，第三为 2020-01-29 11:00 的 7"
+      }
+    }
+  ]
+}

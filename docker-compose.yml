@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    image: agentops-lite:local
+    container_name: agentops-lite
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-mimo-v2.6-flash}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      POLICY_URL: ${POLICY_URL:-http://host.docker.internal:8010}
+      METRICS_URL: ${METRICS_URL:-http://host.docker.internal:8011}
+      METRICS_API_KEY: ${METRICS_API_KEY:-dev-key}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
