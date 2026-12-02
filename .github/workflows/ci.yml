@@ -49,7 +49,9 @@ jobs:
           grep -q '"status":"ok"' health.json
           curl -fsS http://127.0.0.1:8000/tools | tee tools.json
           grep -q 'policy_search' tools.json
-          grep -q 'defect_check' tools.json
+          grep -q 'metrics_query' tools.json
+          grep -q 'web_fetch' tools.json
+          # defect_check 需要 VISION_* 指向本地仓库，容器里不配则注册表不挂该工具
           docker logs agentops
           docker images agentops-lite:ci --format '镜像体积 {{.Size}}'
           docker rm -f agentops
