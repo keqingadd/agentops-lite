@@ -159,6 +159,8 @@ curl -s localhost:8000/health
 ```
 
 GitHub Actions 两个 job：`tests`（pytest + HTML 报告产物）、`container`（build → 起容器 → 断言 /health 与 /tools）。
+容器里只断言 `policy_search` / `metrics_query` / `web_fetch`：`defect_check` 需要本地 MVTec 仓库与 ONNX 模型，
+没配 `VISION_*` 时注册表不挂这个工具（而不是挂一个永远失败的工具）。
 
 ## 10. 目录
 

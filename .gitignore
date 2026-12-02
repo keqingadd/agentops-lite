@@ -9,3 +9,4 @@ traces/
 _logs/
 data/mvtec/
 .venv/
+.local/
