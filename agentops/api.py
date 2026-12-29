@@ -71,9 +71,9 @@ def create_app(
 
     def _agent() -> Agent:
         if getattr(app.state, "agent", None) is None:
-            l = llm or ChatLLM(settings)
+            chat_llm = llm or ChatLLM(settings)
             r = registry or build_registry(settings, with_vision=bool(settings.vision_repo), with_web=True)
-            app.state.agent = Agent(settings, l, r, trace_dir=trace_dir)
+            app.state.agent = Agent(settings, chat_llm, r, trace_dir=trace_dir)
         return app.state.agent
 
     @app.middleware("http")

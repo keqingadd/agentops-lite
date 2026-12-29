@@ -1,8 +1,6 @@
 """policy_search：把已有的政策 RAG 服务当工具用（HTTP）。"""
 from __future__ import annotations
 
-from typing import Literal
-
 import httpx
 from pydantic import BaseModel, Field
 

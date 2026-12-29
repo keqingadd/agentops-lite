@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 
 from ..config import Settings
 from ..llm import ChatLLM, LLMError
-from ..tools.base import ToolRegistry, ToolResult
+from ..tools.base import ToolRegistry
 from ..trace import Span, Trace
 from .memory import SessionMemory
 

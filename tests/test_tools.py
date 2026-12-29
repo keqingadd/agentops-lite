@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from agentops.tools.base import ToolError, ToolRegistry
+from agentops.tools.base import ToolRegistry
 
 from .conftest import make_echo_spec
 
