@@ -12,7 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY agentops ./agentops
 COPY app ./app
 
-RUN useradd -m -u 10001 agentops
+RUN useradd -m -u 10001 agentops && mkdir -p /app/data /app/traces && chown -R agentops:agentops /app/data /app/traces
 USER agentops
 
 EXPOSE 8000

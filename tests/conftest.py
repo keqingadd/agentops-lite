@@ -63,4 +63,6 @@ def settings(tmp_path) -> Settings:
         deadline_s=30.0,
         policy_url="",
         metrics_url="",
+        api_token="test-token",
+        state_db=str(tmp_path / "sessions.sqlite"),
     )

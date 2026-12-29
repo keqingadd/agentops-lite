@@ -70,6 +70,10 @@ class Settings:
     vision_data_root: str = ""
     web_max_chars: int = 1500
 
+    # ---- HTTP 服务 ----
+    api_token: str = ""
+    state_db: str = ""
+
     def with_(self, **kw) -> "Settings":
         from dataclasses import replace
 
@@ -99,4 +103,6 @@ def load_settings() -> Settings:
         vision_models=_env("VISION_MODELS", ""),
         vision_data_root=_env("VISION_DATA_ROOT", ""),
         web_max_chars=_int("WEB_MAX_CHARS", 1500),
+        api_token=_env("AGENTOPS_API_TOKEN"),
+        state_db=_env("AGENTOPS_STATE_DB", "data/sessions.sqlite"),
     )

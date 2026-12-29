@@ -1,7 +1,7 @@
 # AgentOps-lite
 
 [![CI](https://github.com/keqingadd/agentops-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/keqingadd/agentops-lite/actions/workflows/ci.yml)
-![tests](https://img.shields.io/badge/pytest-33%20passed-brightgreen)
+![tests](https://img.shields.io/badge/pytest-35%20passed-brightgreen)
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![tools](https://img.shields.io/badge/tools-4-informational)
 
@@ -59,13 +59,13 @@ plan → act → observe 循环、工具契约校验、失败回灌、步数/预
 ```bash
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-cp .env.example .env                               # 填 LLM_API_KEY；工具地址按需改
+cp .env.example .env                               # 填 LLM_API_KEY、AGENTOPS_API_TOKEN；工具地址按需改
 
 # 1) HTTP 服务（不填 key 也能起，只是不能跑 LLM planner）
 uvicorn agentops.api:app --host 127.0.0.1 --port 8000
-curl -s localhost:8000/tools | python -m json.tool
+curl -s -H "Authorization: Bearer $AGENTOPS_API_TOKEN" localhost:8000/tools | python -m json.tool
 
-# 2) 评测（规则基线不需要任何外部服务）
+# 2) 评测（规则规划器不调 LLM；工具后端没起时会如实得到 TOOL_UNAVAILABLE）
 python -m agentops.eval --planner rule
 
 # 3) 界面：对话 / 评测对比 / trace 回放
@@ -74,6 +74,9 @@ streamlit run app/streamlit_app.py
 
 跑 LLM planner 的评测需要两个依赖服务在跑（见第 6 节），否则工具会返回 `TOOL_UNAVAILABLE`，
 评测结果会诚实地掉下来——不会假装成功。
+
+除 `/health` 外的接口都要求 `Authorization: Bearer <AGENTOPS_API_TOKEN>`；未配置该变量时进程启动生成一次性随机令牌。
+会话轮次存 SQLite（`AGENTOPS_STATE_DB`，默认 `data/sessions.sqlite`），重启或多进程共享同一文件都能读回。
 
 ## 4. 工具契约
 
@@ -105,7 +108,7 @@ streamlit run app/streamlit_app.py
 
 ```bash
 # 政策 RAG（端口 8010）
-cd ../rag-kb-demo && uvicorn api.main:app --host 127.0.0.1 --port 8010
+cd "C:/Users/Ke'Q'ing/Desktop/项目_06_RAG知识库问答/代码" && uvicorn api.main:app --host 127.0.0.1 --port 8010
 
 # 数据服务（端口 8011，需要 X-API-Key）
 cd ../data-service && PORT=8011 API_KEYS=dev-key ETL_ENABLED=0 python -m app.main
@@ -158,7 +161,7 @@ docker compose up -d --build     # 镜像 agentops-lite:local，容器 8000
 curl -s localhost:8000/health
 ```
 
-GitHub Actions 两个 job：`tests`（pytest + HTML 报告产物）、`container`（build → 起容器 → 断言 /health 与 /tools）。
+GitHub Actions 三个 job：`lint`（ruff）、`tests`（pytest + 覆盖率门槛 60% + HTML 报告产物）、`container`（build → 不带令牌断言 /tools 返回 401 → 带令牌断言 /health 与 /tools）。
 容器里只断言 `policy_search` / `metrics_query` / `web_fetch`：`defect_check` 需要本地 MVTec 仓库与 ONNX 模型，
 没配 `VISION_*` 时注册表不挂这个工具（而不是挂一个永远失败的工具）。
 
@@ -166,7 +169,8 @@ GitHub Actions 两个 job：`tests`（pytest + HTML 报告产物）、`container
 
 ```text
 agentops/
-  api.py            FastAPI：/health /tools /agent/chat /traces/{id}
+  api.py            FastAPI：/health /tools /agent/chat /traces/{id} + Bearer 鉴权
+  sessions.py       会话持久化（SQLite，按 session_id 存轮次）
   llm.py            OpenAI 兼容客户端（重试、错误分类、剥代码围栏）
   trace.py          span 树 + 落盘
   agent/loop.py     主循环与护栏
@@ -177,7 +181,7 @@ agentops/
 app/streamlit_app.py  对话 / 评测对比 / trace 回放
 data/eval/tasks.jsonl 40 条任务
 docs/               设计说明、评测报告、trace 样例、简历稿
-tests/              33 条：工具契约、循环出口、规则规划、判定、API
+tests/              35 条：工具契约、循环出口、规则规划、判定、API（含鉴权与重启续聊）
 ```
 
 ## 11. 简历三行 + 追问卡
@@ -188,7 +192,9 @@ tests/              33 条：工具契约、循环出口、规则规划、判定
 
 - 评测任务集是我按工具能力手工造的，LLM 100% 说明「这套题它会做」，不说明开放域泛化。
 - 判定关键词匹配，回答里数字对但引用错来源也能过；引用一致性没有自动检查。
-- 会话记忆只在进程内存，重启即失；多副本部署需要外部存储。
+- 会话存单文件 SQLite，单机重启可续聊；多副本同时写同一文件靠文件锁，高并发要换 Postgres/Redis。
+- 鉴权是单一静态 Bearer 令牌，没有用户体系、限流和审计；/traces/{id} 知道 trace_id 即可读。
+- 没有接 Prometheus/告警，只有 /health 与 trace json。
 - 规则 planner 只是基线，不追求效果；它的 85% 里有很多题是关键词恰好命中。
 - trace 落本地 json，没有接 OpenTelemetry；量大时要换采样与后端。
 - 只跑过小米 MiMo（OpenAI 兼容协议）一个模型，换模型需要重跑评测。
@@ -197,7 +203,7 @@ tests/              33 条：工具契约、循环出口、规则规划、判定
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest tests -q                       # 33 passed
+python -m pytest tests -q                       # 35 passed
 python -m agentops.eval --planner rule          # 34/40
 python -m agentops.eval --planner llm           # 40/40（需 .env 的 key 与三个服务）
 ```
